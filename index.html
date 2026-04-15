@@ -1,22 +1,154 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Interactive Quiz</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Kitchen Utensils – Vocabulary & Cloze Test</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+    h1, h2 { color: #333; }
+    .question { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; }
+    .correct { color: green; font-weight: bold; }
+    .incorrect { color: red; font-weight: bold; }
+    .score-box { margin-top: 30px; padding: 15px; border: 2px solid #333; width: 250px; }
+</style>
 </head>
 <body>
-  <h1>HTML Basics Quiz</h1>
-  <form id="quiz-form">
-    <div>
-      <p>1. What does HTML stand for?</p>
-      <input type="radio" name="q1" value="a"> Home Tool Markup Language<br>
-      <input type="radio" name="q1" value="b"> HyperText Markup Language<br>
-      <input type="radio" name="q1" value="c"> Hyperlink Text Management Language<br>
-    </div>
-    <button type="button" onclick="submitQuiz()">Submit</button>
-  </form>
-  <div id="result"></div>
 
-  <script src="script.js"></script>
+<h1>Kitchen Utensils – Vocabulary List</h1>
+<p>Upper‑intermediate British English</p>
+
+<ol>
+    <li><strong>Colander</strong> – A bowl‑shaped strainer used for draining water from pasta or vegetables.<br>
+        <em>Example:</em> “Drain the spaghetti in the colander before adding the sauce.”</li>
+
+    <li><strong>Ladle</strong> – A deep, long‑handled spoon used for serving soups or stews.<br>
+        <em>Example:</em> “She used a ladle to serve the tomato soup.”</li>
+
+    <li><strong>Tongs</strong> – A gripping tool used to lift or turn food without touching it.<br>
+        <em>Example:</em> “Use the tongs to turn the sausages safely.”</li>
+
+    <li><strong>Whisk</strong> – A utensil with wire loops used to beat or aerate mixtures.<br>
+        <em>Example:</em> “Whisk the eggs until they become frothy.”</li>
+
+    <li><strong>Peeler</strong> – A tool with a sharp blade used to remove the skin from fruit or vegetables.<br>
+        <em>Example:</em> “Use the peeler to remove the skin from the carrots.”</li>
+
+    <li><strong>Grater</strong> – A metal tool with sharp holes used to shred cheese or vegetables.<br>
+        <em>Example:</em> “Grate the cheddar using the coarse side of the grater.”</li>
+
+    <li><strong>Rolling pin</strong> – A cylindrical tool used to flatten dough.<br>
+        <em>Example:</em> “Roll out the pastry with the rolling pin.”</li>
+
+    <li><strong>Spatula</strong> – A flat utensil used for flipping or spreading food.<br>
+        <em>Example:</em> “Use a spatula to turn the pancakes.”</li>
+
+    <li><strong>Measuring jug</strong> – A container marked with units for measuring liquids.<br>
+        <em>Example:</em> “Pour 200 ml of milk into the measuring jug.”</li>
+
+    <li><strong>Mortar and pestle</strong> – A bowl and grinding tool used to crush herbs or spices.<br>
+        <em>Example:</em> “Crush the garlic using the mortar and pestle.”</li>
+
+    <li><strong>Sieve</strong> – A mesh tool used to separate fine particles or remove lumps.<br>
+        <em>Example:</em> “Sieve the flour to make it lighter.”</li>
+
+    <li><strong>Can opener</strong> – A tool used to open tins or cans.<br>
+        <em>Example:</em> “Use the can opener to open the tin of tomatoes.”</li>
+
+    <li><strong>Chopping board</strong> – A flat board used as a surface for cutting food.<br>
+        <em>Example:</em> “Always cut vegetables on a chopping board.”</li>
+
+    <li><strong>Kitchen scales</strong> – A device used to weigh ingredients accurately.<br>
+        <em>Example:</em> “Weigh 150 grams of sugar on the kitchen scales.”</li>
+
+    <li><strong>Garlic press</strong> – A tool used to crush garlic cloves quickly.<br>
+        <em>Example:</em> “Put the clove in the garlic press and squeeze.”</li>
+</ol>
+
+<hr>
+
+<h2>Cloze Test</h2>
+<p>Choose the correct utensil to complete each sentence.</p>
+
+<div id="quiz"></div>
+
+<div class="score-box">
+    <strong>Total Score:</strong> <span id="score">0</span> / 15
+</div>
+
+<script>
+// Vocabulary list
+const words = [
+    "colander", "ladle", "tongs", "whisk", "peeler",
+    "grater", "rolling pin", "spatula", "measuring jug",
+    "mortar and pestle", "sieve", "can opener",
+    "chopping board", "kitchen scales", "garlic press"
+];
+
+// Cloze questions
+const questions = [
+    { sentence: "Please drain the pasta using the ________.", answer: "colander" },
+    { sentence: "Serve the stew with a large ________.", answer: "ladle" },
+    { sentence: "Use the ________ to turn the chicken pieces safely.", answer: "tongs" },
+    { sentence: "Beat the cream with a ________ until it thickens.", answer: "whisk" },
+    { sentence: "Remove the skin from the potatoes using a ________.", answer: "peeler" },
+    { sentence: "Shred the carrots with the ________.", answer: "grater" },
+    { sentence: "Flatten the dough using a ________.", answer: "rolling pin" },
+    { sentence: "Flip the omelette with a ________.", answer: "spatula" },
+    { sentence: "Measure 300 ml of water in the ________.", answer: "measuring jug" },
+    { sentence: "Crush the spices using a ________.", answer: "mortar and pestle" },
+    { sentence: "Remove lumps from the flour using a ________.", answer: "sieve" },
+    { sentence: "Open the tin of beans with the ________.", answer: "can opener" },
+    { sentence: "Chop the onions on the ________.", answer: "chopping board" },
+    { sentence: "Weigh the butter on the ________.", answer: "kitchen scales" },
+    { sentence: "Crush the garlic clove using a ________.", answer: "garlic press" }
+];
+
+// Shuffle function
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+// Build quiz
+let score = 0;
+const quizDiv = document.getElementById("quiz");
+
+shuffle(questions).forEach((q, index) => {
+    const div = document.createElement("div");
+    div.className = "question";
+
+    const label = document.createElement("p");
+    label.textContent = (index + 1) + ". " + q.sentence;
+    div.appendChild(label);
+
+    const select = document.createElement("select");
+    select.innerHTML = "<option value=''>-- choose --</option>";
+
+    shuffle([...words]).forEach(word => {
+        const opt = document.createElement("option");
+        opt.value = word;
+        opt.textContent = word;
+        select.appendChild(opt);
+    });
+
+    const feedback = document.createElement("span");
+
+    select.addEventListener("change", () => {
+        if (select.value === q.answer) {
+            feedback.textContent = " ✓ Correct";
+            feedback.className = "correct";
+            score++;
+        } else {
+            feedback.textContent = " ✗ Incorrect";
+            feedback.className = "incorrect";
+        }
+        document.getElementById("score").textContent = score;
+    });
+
+    div.appendChild(select);
+    div.appendChild(feedback);
+    quizDiv.appendChild(div);
+});
+</script>
+
 </body>
 </html>
